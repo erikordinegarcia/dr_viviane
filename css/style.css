@@ -269,7 +269,8 @@ body.menu-open { overflow: hidden; }
 
 /* Foto de fundo ocupando todo o Home */
 .hero__media { position: absolute; inset: 0; }
-.hero__image { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
+/* ancorada no alto: o rosto da Dra. nunca é cortado, mesmo em telas muito largas */
+.hero__image { width: 100%; height: 100%; object-fit: cover; object-position: 70% 8%; }
 
 /* Véu suave à esquerda (texto) e no topo (menu) para manter a leitura */
 .hero::before {
@@ -324,10 +325,8 @@ body.menu-open { overflow: hidden; }
   font-size: 0.82rem; letter-spacing: 0.08em;
   color: var(--primary-dark);
 }
-.hero__crm span {
-  display: inline-block; margin-right: 6px; padding-right: 10px;
-  border-right: 1px solid var(--primary-light);
-}
+/* Duas linhas: "Médica Psiquiatra – Especializada pela UNIFESP" e o registro */
+.hero__crm span { display: block; margin-bottom: 3px; }
 
 /* -----------------------------------------------------------------
    7. DIFERENCIAIS
@@ -722,7 +721,7 @@ body.menu-open { overflow: hidden; }
     -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
             mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
   }
-  .hero__image { object-position: 72% 30%; }
+  .hero__image { object-position: 72% 8%; }
   .hero__inner { margin-top: -30px; }
   .hero__content { width: 100%; max-width: 560px; margin: 0 auto; }
   .hero__logo img { width: min(300px, 78%); margin: 0 auto; }
@@ -751,7 +750,6 @@ body.menu-open { overflow: hidden; }
   .hero__modes { gap: 8px; margin: -14px 0 24px; }
   .hero__modes li { padding: 6px 12px; font-size: 0.82rem; gap: 6px; }
   .hero__modes svg { width: 15px; height: 15px; }
-  .hero__crm span { display: block; border: none; margin: 0 0 2px; padding: 0; }
 
   .differentials { padding: 56px 0; }
   .differentials__grid { grid-template-columns: 1fr; gap: 32px; }
@@ -795,6 +793,7 @@ body.menu-open { overflow: hidden; }
 /* Mobile pequeno */
 @media (max-width: 360px) {
   .container { padding: 0 16px; }
+  .reviews__grid { margin: 0 -16px; padding: 4px 16px 16px; }
   .btn--lg { padding: 13px 22px; }
   .about__badge { padding: 14px 18px; }
   .about__badge strong { font-size: 1.35rem; }
